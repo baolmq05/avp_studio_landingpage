@@ -65,28 +65,28 @@ onUnmounted(() => {
     <div class="hero__bg-stripe" aria-hidden="true"></div>
 
     <div class="hero__container">
-      <!-- Left: Text content (Strictly preserved) -->
+      <!-- Nội dung bên trái -->
       <div class="hero__content">
-        <p class="hero__overline" aria-hidden="true">Creative Design Studio</p>
+        <p class="hero__overline" aria-hidden="true">Studio Thiết Kế Sáng Tạo</p>
 
         <h1 id="hero-heading" class="hero__heading">
-          <span class="hero__heading-line hero__heading-line--1">We make</span>
+          <span class="hero__heading-line hero__heading-line--1">Chạm tới</span>
           <span class="hero__heading-line hero__heading-line--2">
-            things
-            <em class="hero__heading-italic">feel</em>
+            cảm xúc
+            <em class="hero__heading-italic">thật</em>
           </span>
-          <span class="hero__heading-line hero__heading-line--3">alive.</span>
+          <span class="hero__heading-line hero__heading-line--3">sống động.</span>
         </h1>
 
-        <p class="hero__tagline">Beyond what you see.</p>
+        <p class="hero__tagline">Hơn cả những gì bạn thấy.</p>
 
         <div class="hero__actions">
-          <a href="#products" class="hero__btn hero__btn--primary">See our work</a>
-          <a href="#contact" class="hero__btn hero__btn--ghost">Start a project</a>
+          <a href="#products" class="hero__btn hero__btn--primary">Xem dự án</a>
+          <a href="#contact" class="hero__btn hero__btn--ghost">Bắt đầu dự án</a>
         </div>
       </div>
 
-      <!-- Right: Experimental Art Collage -->
+      <!-- Hình ảnh minh họa bên phải -->
       <div ref="visualRef" class="hero__visual" aria-hidden="true" @mousemove="handleMouseMove"
         @mouseleave="handleMouseLeave">
         <div class="collage" :class="{ 'collage--swapped': isSwapped }" :style="{
@@ -99,7 +99,7 @@ onUnmounted(() => {
           <!-- LAYER 1: Back Editorial Poster (angled left) -->
           <div class="collage__float collage__float--back">
             <article class="collage__card collage__card--back">
-              <img src="/images/banners/banner_02.png" alt="AVP STUDIO Creative Banner" class="collage__card-img"
+              <img src="/images/banners/banner_02.png" alt="Banner sáng tạo AVP STUDIO" class="collage__card-img"
                 loading="lazy" draggable="false" />
             </article>
           </div>
@@ -107,7 +107,7 @@ onUnmounted(() => {
           <!-- LAYER 2: Dominant Central Artwork Poster (angled right) -->
           <div class="collage__float collage__float--main">
             <article class="collage__card collage__card--main">
-              <img src="/images/banners/banner_01.png" alt="AVP STUDIO Creative Banner" class="collage__card-img"
+              <img src="/images/banners/banner_01.png" alt="Banner sáng tạo AVP STUDIO" class="collage__card-img"
                 loading="lazy" draggable="false" />
             </article>
           </div>
@@ -169,12 +169,12 @@ onUnmounted(() => {
 
 .hero__overline {
   font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--brand-red);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
 
   /* entrance */
   opacity: 0;
@@ -191,19 +191,20 @@ onUnmounted(() => {
 .hero__heading {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(3.5rem, 7vw, 6.5rem);
-  line-height: 0.95;
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  line-height: 1.22;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--charcoal);
   margin-bottom: var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: 0.08em;
+  gap: 0.14em;
 }
 
 .hero__heading-line {
   display: block;
+  white-space: nowrap;
   opacity: 0;
   transform: translateY(20px);
   transition: opacity var(--duration-slow) var(--ease-out-expo),
@@ -230,18 +231,18 @@ onUnmounted(() => {
 }
 
 .hero__heading-italic {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 0.9em;
-  letter-spacing: 0;
-  text-transform: none;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1em;
+  letter-spacing: inherit;
+  text-transform: uppercase;
   margin-left: 0.08em;
 }
 
 .hero__tagline {
   font-family: var(--font-accent);
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
   font-style: italic;
   color: var(--ink-secondary);
   margin-bottom: var(--space-8);
@@ -282,12 +283,13 @@ onUnmounted(() => {
   border-radius: 10px;
   display: inline-block;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  padding: var(--space-4) var(--space-8);
+  padding: 0.85rem 1.75rem;
+  white-space: nowrap;
   transition:
     background var(--duration-fast) var(--ease-out-expo),
     color var(--duration-fast) var(--ease-out-expo),

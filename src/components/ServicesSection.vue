@@ -19,27 +19,27 @@ onUnmounted(() => observer?.disconnect())
 const services = [
   {
     id: 'brand',
-    title: 'Brand Identity',
-    description: 'Complete visual systems — logos, color, typography, and the language that makes you unforgettable.',
-    accent: 'Identity Systems',
+    title: 'Nhận diện thương hiệu',
+    description: 'Xây dựng hệ thống thị giác hoàn chỉnh — từ logo, bảng màu, kiểu chữ đến ngôn ngữ hình ảnh giúp thương hiệu ghi dấu ấn riêng.',
+    accent: 'Nhận diện',
   },
   {
     id: 'motion',
-    title: 'Motion & Animation',
-    description: 'Characters, transitions, and micro-interactions that breathe life into every frame.',
-    accent: 'Moving Images',
+    title: 'Chuyển động & Hoạt họa',
+    description: 'Thiết kế nhân vật, hiệu ứng chuyển cảnh và tương tác vi mô mang lại sức sống cho từng khung hình.',
+    accent: 'Chuyển động',
   },
   {
     id: 'print',
-    title: 'Editorial & Print',
-    description: 'Books, posters, zines, and packaging designed with intention and printed with pride.',
-    accent: 'Tangible Work',
+    title: 'Biên tập & In ấn',
+    description: 'Sách, poster, ấn phẩm minh họa và bao bì được thiết kế chỉn chu với trải nghiệm chạm thực tế đầy cảm xúc.',
+    accent: 'In ấn',
   },
   {
     id: 'digital',
-    title: 'Digital Design',
-    description: 'Websites, apps, and digital campaigns where craft meets conversion.',
-    accent: 'Screens & Code',
+    title: 'Thiết kế kỹ thuật số',
+    description: 'Website, ứng dụng và chiến dịch truyền thông số kết hợp hài hòa giữa thẩm mỹ sáng tạo và hiệu quả trải nghiệm.',
+    accent: 'Kỹ thuật số',
   },
 ]
 </script>
@@ -51,11 +51,11 @@ const services = [
       <!-- Header row -->
       <div class="services__header">
         <h2 id="services-heading" class="services__heading">
-          What we <em class="services__heading-em">do best</em>
+          Điều chúng tôi <em class="services__heading-em">làm tốt nhất</em>
         </h2>
         <p class="services__intro">
-          AVP STUDIO is a creative practice that sits at the edge of art and design.
-          We work with brands, studios, and individuals who refuse to settle for ordinary.
+          AVP STUDIO là studio sáng tạo hoạt động tại giao điểm giữa nghệ thuật và thiết kế.
+          Chúng tôi đồng hành cùng các thương hiệu, studio và cá nhân không ngừng tìm kiếm sự khác biệt.
         </p>
       </div>
 
@@ -116,9 +116,9 @@ const services = [
 
 .services__heading {
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
   font-weight: 900;
-  line-height: 1;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--white);
@@ -126,17 +126,18 @@ const services = [
 }
 
 .services__heading-em {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 0.85em;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1em;
   color: var(--brand-red);
-  letter-spacing: 0;
-  text-transform: none;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .services__intro {
-  font-size: 1.1rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.65);
   max-width: 58ch;
@@ -194,7 +195,7 @@ const services = [
   font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--brand-red);
   flex-shrink: 0;
@@ -208,12 +209,12 @@ const services = [
 
 .services__item-title {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: clamp(1.1rem, 1.35vw, 1.28rem);
   font-weight: 800;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--white);
-  line-height: 1.1;
+  line-height: 1.35;
 }
 
 .services__item-desc {

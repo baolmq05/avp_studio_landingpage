@@ -1,135 +1,133 @@
 // ─── useProducts.js ───────────────────────────────────────────────────────────
-// Central data source for AVP STUDIO release & album exhibition.
+// Dữ liệu trung tâm cho sản phẩm & album trưng bày của AVP STUDIO.
 
 export const products = [
   {
     id: 1,
-    edition: 'EDITION 01',
-    name: 'Chroma & Conviction',
-    tagline: 'A limited 160-page studio monograph on typographic tension, tactile print craft, and design archives.',
+    name: 'Hành trình em chọn',
+    tagline: 'Tìm mình - Tìm mood',
     description:
-      'Limited creative edition exploring editorial print, tactile artifacts, and contemporary visual culture. Featuring unreleased studio typography, conceptual sketches, and design archives.',
-    category: 'Experimental Studio Monograph',
-    spec: 'Hardcover · 160 Pages · 200 Copies Worldwide',
-    releaseDate: '2026-12-01',
-    releaseTime: '09:00',
-    status: 'upcoming',
+      'IDK là chiến dịch truyền thông tuyển sinh BTEC FPT Cần Thơ, được thực hiện bởi AVP Studio, hướng đến học sinh THPT từ 16–18 tuổi tại Cần Thơ và khu vực Đồng bằng sông Cửu Long.\nXuất phát từ những băn khoăn của học sinh trước lựa chọn tương lai, IDK mang đến truyện tranh minh họa Hành trình em chọn, bộ 32 thẻ thông điệp và các hoạt động tương tác, giúp các bạn khám phá bản thân, tìm hiểu năng lực và định hướng nghề nghiệp.\nVới thông điệp “Tìm mình hôm nay, định hướng ngày mai”, IDK mong muốn biến những điều chưa biết thành động lực để mỗi người tự tin bắt đầu hành trình của riêng mình.',
     coverImage: '/images/products/product-01/banner.png',
-    bannerImage: '/images/products/product-01/banner.png',
-    album: [
+    titleImage: '/images/products/product-01/Artboard 22@4x.png',
+    sections: [
       {
-        src: '/images/products/product-01/Artboard 35@4x.png',
-        alt: 'Chroma & Conviction — Poster Series',
+        id: 'concept',
+        title: 'Concept',
+        layout: 'single',
+        images: [
+          {
+            src: '/images/products/product-01/1.webp',
+            alt: 'Hành trình em chọn — Bảng màu và kiểu chữ Concept',
+          },
+        ],
       },
       {
-        src: '/images/products/product-01/Artboard 45@4x.png',
-        alt: 'Chroma & Conviction — Editorial Visual',
+        id: 'characters',
+        title: 'Nhân vật',
+        layout: 'two-col',
+        images: [
+          {
+            src: '/images/products/product-01/2.webp',
+            alt: 'Hành trình em chọn — Tạo hình nhân vật học sinh',
+          },
+          {
+            src: '/images/products/product-01/3.webp',
+            alt: 'Hành trình em chọn — Tạo hình nhân vật trưởng thành',
+          },
+        ],
       },
       {
-        src: '/images/products/product-01/Artboard 24@4x.png',
-        alt: 'Chroma & Conviction — Color Palette',
+        id: 'comic',
+        title: 'Truyện',
+        layout: 'split-feature',
+        image: {
+          src: '/images/products/product-01/4.png',
+          alt: 'Hành trình em chọn — Bìa truyện tranh minh họa',
+        },
+        content:
+          'Hành trình Em Chọn” truyền tải thông điệp rằng mỗi người đều có thể bắt đầu từ sự mơ hồ, thiếu tự tin và chưa hiểu rõ bản thân. Thông qua trải nghiệm, thử thách và sự đồng hành, mỗi người dần khám phá năng lực, sở thích và định hướng tương lai của mình. Thông điệp cốt lõi: Không cần biết trước tất cả câu trả lời, chỉ cần dám bắt đầu khám phá để tìm ra con đường phù hợp với chính mình.',
+        details: {
+          title: 'Truyện tranh minh họa — Hành trình em chọn',
+          description:
+            'Ấn phẩm trung tâm của chiến dịch tuyển sinh IDK (BTEC FPT Cần Thơ × AVP Studio), kết hợp nghệ thuật kể chuyện bằng tranh vẽ tay cùng góc nhìn gần gũi với tâm lý học sinh cuối cấp.',
+          specs: [
+            { label: 'Thể loại', value: 'Truyện tranh minh họa màu' },
+            { label: 'Đơn vị thực hiện', value: 'AVP Studio × BTEC FPT Cần Thơ' },
+            { label: 'Đối tượng hướng đến', value: 'Học sinh THPT (16–18 tuổi)' },
+            { label: 'Thông điệp chính', value: 'Tìm mình hôm nay, định hướng ngày mai' },
+          ],
+        },
       },
       {
-        src: '/images/products/product-01/Artboard 25@4x.png',
-        alt: 'Chroma & Conviction — Visual Study',
+        id: 'cards',
+        title: 'Bộ thẻ thông điệp',
+        layout: 'split-feature',
+        image: {
+          src: '/images/products/product-01/5.png',
+          alt: 'Hành trình em chọn — Bộ 32 thẻ thông điệp',
+        },
+        content:
+          'Bộ thẻ thông điệp IDK gồm 32 thẻ với những câu hỏi và thông điệp ngắn gọn, khơi gợi người trẻ suy nghĩ, nhìn nhận bản thân và khám phá những điều mình chưa biết. Bộ thẻ đóng vai trò như một công cụ tương tác, giúp học sinh chia sẻ cảm xúc, nhận diện sở thích, năng lực và từng bước định hình hướng đi tương lai. Thông điệp truyền tải: Không cần phải có sẵn câu trả lời, hãy bắt đầu bằng việc đặt câu hỏi, lắng nghe bản thân và mạnh dạn khám phá.',
+        details: {
+          title: 'Bộ 32 thẻ thông điệp — Tìm mình, Tìm mood',
+          description:
+            'Bộ thẻ tương tác đi kèm chiến dịch IDK, khuyến khích học sinh dừng lại lắng nghe cảm xúc cá nhân, rút thẻ ngẫu nhiên và tự ghi lại lời nhắn gửi bản thân.',
+          specs: [
+            { label: 'Số lượng', value: '32 thẻ thông điệp riêng biệt' },
+            { label: 'Điểm nhấn tương tác', value: 'Khung viết tay “Lời gửi từ chính em:”' },
+            { label: 'Hệ thống thị giác', value: 'Đồng bộ màu sắc & nhân vật IDK' },
+            { label: 'Ứng dụng', value: 'Hoạt động trải nghiệm & quà tặng sự kiện' },
+          ],
+        },
       },
       {
-        src: '/images/products/product-01/Artboard 26@4x.png',
-        alt: 'Chroma & Conviction — Graphic Artwork',
+        id: 'poster',
+        title: 'Poster',
+        layout: 'stack',
+        images: [
+          {
+            src: '/images/products/product-01/6.png',
+            alt: 'Hành trình em chọn — Poster 01',
+          },
+          {
+            src: '/images/products/product-01/7.png',
+            alt: 'Hành trình em chọn — Poster 02',
+          },
+          {
+            src: '/images/products/product-01/8.png',
+            alt: 'Hành trình em chọn — Poster 03',
+          },
+          {
+            src: '/images/products/product-01/9.png',
+            alt: 'Hành trình em chọn — Poster 04',
+          },
+        ],
       },
       {
-        src: '/images/products/product-01/Artboard 29@4x.png',
-        alt: 'Chroma & Conviction — Layout Study',
+        id: 'gifts',
+        title: 'Ấn phẩm tặng quà',
+        layout: 'single',
+        theme: 'green',
+        images: [
+          {
+            src: '/images/products/product-01/10.png',
+            alt: 'Hành trình em chọn — Ấn phẩm tặng quà',
+          },
+        ],
       },
       {
-        src: '/images/products/product-01/Artboard 31@4x.png',
-        alt: 'Chroma & Conviction — Layout Study',
-      },
-      {
-        src: '/images/products/product-01/Artboard 27@4x.png',
-        alt: 'Chroma & Conviction — Character Study',
-      },
-      {
-        src: '/images/products/product-01/Artboard 28@4x.png',
-        alt: 'Chroma & Conviction — Character Study',
-      },
-      {
-        src: '/images/products/product-01/Artboard 37@4x.png',
-        alt: 'Chroma & Conviction — Character Study',
-      },
-      {
-        src: '/images/products/product-01/Artboard 30@4x.png',
-        alt: 'Chroma & Conviction — Character Expressions',
-      },
-      {
-        src: '/images/products/product-01/Artboard 32@4x.png',
-        alt: 'Chroma & Conviction — Character Expressions',
-      },
-      {
-        src: '/images/products/product-01/Artboard 34@4x.png',
-        alt: 'Chroma & Conviction — Artwork',
-      },
-      {
-        src: '/images/products/product-01/Artboard 36@4x.png',
-        alt: 'Chroma & Conviction — Artwork',
-      },
-      {
-        src: '/images/products/product-01/Artboard 38@4x.png',
-        alt: 'Chroma & Conviction — Artwork',
-      },
-      {
-        src: '/images/products/product-01/Artboard 39@4x.png',
-        alt: 'Chroma & Conviction — Wide Spread',
-      },
-      {
-        src: '/images/products/product-01/Artboard 46@4x.png',
-        alt: 'Chroma & Conviction — Wide Spread',
-      },
-      {
-        src: '/images/products/product-01/Artboard 22@4x.png',
-        alt: 'Chroma & Conviction — Banner Graphic',
-      },
-      {
-        src: '/images/products/product-01/14122d97-88fe-4d4e-b7fd-8ca3b2bcbdb3.png',
-        alt: 'Chroma & Conviction — Exhibition Preview',
-      },
-      {
-        src: '/images/products/product-01/7e8796b7-5d08-4796-919c-7e1d07b9df1d.png',
-        alt: 'Chroma & Conviction — Exhibition Preview',
-      },
-      {
-        src: '/images/products/product-01/ad4250b5-b510-466c-b24b-a25982169558.png',
-        alt: 'Chroma & Conviction — Exhibition Preview',
-      },
-      {
-        src: '/images/products/product-01/c0dd93a2-3bcd-492c-87f2-961a1435d187.png',
-        alt: 'Chroma & Conviction — Exhibition Preview',
-      },
-      {
-        src: '/images/products/product-01/feab8e2a-8417-4499-b0e6-c37bc6bad22c.png',
-        alt: 'Chroma & Conviction — Exhibition Preview',
+        id: 'event-items',
+        title: 'Ấn phẩm sự kiện',
+        layout: 'single',
+        theme: 'green',
+        images: [
+          {
+            src: '/images/products/product-01/11.png',
+            alt: 'Hành trình em chọn — Ấn phẩm sự kiện',
+          },
+        ],
       },
     ],
   },
 ]
-
-// ── Shared date / time helpers ────────────────────────────────────────────────
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-]
-
-export function formatDate(isoDate) {
-  if (!isoDate) return ''
-  const [year, month, day] = isoDate.split('-')
-  return `${day} ${MONTHS[parseInt(month, 10) - 1] || month} ${year}`
-}
-
-export function formatTime(timeStr) {
-  if (!timeStr) return ''
-  const [h, m] = timeStr.split(':')
-  const hour = parseInt(h, 10)
-  const ampm = hour >= 12 ? 'PM' : 'AM'
-  const h12 = hour % 12 || 12
-  return `${String(h12).padStart(2, '0')}:${m} ${ampm}`
-}

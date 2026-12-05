@@ -9,29 +9,29 @@ const handleFbImgError = (event) => {
 </script>
 
 <template>
-  <footer class="footer" aria-label="Site footer">
+  <footer class="footer" aria-label="Chân trang">
     <div class="footer__inner">
 
       <div class="footer__main">
-        <!-- Left: Brand block & Navigation Links -->
+        <!-- Trái: Logo thương hiệu & Điều hướng -->
         <div class="footer__left">
           <div class="footer__brand">
-            <a href="#hero" class="footer__logo-link" aria-label="AVP STUDIO — back to top">
+            <a href="#hero" class="footer__logo-link" aria-label="AVP STUDIO — về đầu trang">
               <img
                 src="../assets/logo_header.png"
-                alt="AVP STUDIO logo"
+                alt="Logo AVP STUDIO"
                 class="footer__logo-img"
               />
             </a>
           </div>
 
-          <!-- Nav links -->
-          <nav class="footer__nav" aria-label="Footer navigation">
+          <!-- Liên kết điều hướng -->
+          <nav class="footer__nav" aria-label="Điều hướng chân trang">
             <ul class="footer__nav-list" role="list">
-              <li><a href="#services" class="footer__nav-link">Services</a></li>
+              <li><a href="#services" class="footer__nav-link">Dịch vụ</a></li>
               <li><a href="#studio" class="footer__nav-link">Studio</a></li>
-              <li><a href="#releases" class="footer__nav-link">Releases</a></li>
-              <li><a href="#contact" class="footer__nav-link">Contact</a></li>
+              <li><a href="#releases" class="footer__nav-link">Sản phẩm</a></li>
+              <li><a href="#contact" class="footer__nav-link">Liên hệ</a></li>
             </ul>
             <ul class="footer__nav-list" role="list">
               <li>
@@ -40,41 +40,41 @@ const handleFbImgError = (event) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   class="footer__nav-link"
-                  aria-label="Visit AVP STUDIO on Facebook"
-                >Facebook Fanpage</a>
+                  aria-label="Truy cập AVP STUDIO trên Facebook"
+                >Fanpage Facebook</a>
               </li>
               <li>
                 <a
                   href="mailto:avpteamstudio06@gmail.com"
                   class="footer__nav-link"
-                  aria-label="Email AVP STUDIO"
+                  aria-label="Gửi email tới AVP STUDIO"
                 >avpteamstudio06@gmail.com</a>
               </li>
               <li>
                 <a
                   href="tel:0348197716"
                   class="footer__nav-link"
-                  aria-label="Call AVP STUDIO hotline"
+                  aria-label="Gọi hotline AVP STUDIO"
                 >Hotline: 0348 197 716</a>
               </li>
             </ul>
           </nav>
         </div>
 
-        <!-- Right: Official Facebook Page Card Widget -->
+        <!-- Phải: Thẻ Fanpage Facebook chính thức -->
         <div class="footer__right">
-          <span class="footer__widget-title">Official Page</span>
+          <span class="footer__widget-title">Trang chính thức</span>
           <a
             href="https://www.facebook.com/p/AVP-Studio-61595595074121/"
             target="_blank"
             rel="noopener noreferrer"
             class="footer__fb-card"
-            aria-label="AVP Studio on Facebook"
+            aria-label="AVP Studio trên Facebook"
           >
             <div class="fb-card__thumb">
               <img
                 src="https://scontent.xx.fbcdn.net/v/t39.30808-1/864787852_122102432037519835_5885476418636587545_n.jpg?stp=cp0_dst-jpg_e15_fr_q65_tt6&cstp=mx1200x1207&ctp=s720x720&_nc_cat=109&ccb=1-7&_nc_sid=3ab345&_nc_ohc=fuLQ8YJxhr0Q7kNvwEaFXKm&_nc_oc=Adoh66KTUgjaBCsqoFdFsyb0AWoI4QL08oaX6qleux3sIa9LwsJf-rDcqC-Pdabt0eY&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_rml=0&_nc_ht=scontent.xx&_nc_gid=2qG_-tFZi1gg7jSxQaBJhQ&_nc_ss=7b289&oh=00_AQT7RYW7tL8hr67FZAzPRtn6UNst6RogWjoF-5TDhAFr9g&oe=6AF9EFC7"
-                alt="AVP Studio Avatar"
+                alt="Ảnh đại diện AVP Studio"
                 class="fb-card__img"
                 @error="handleFbImgError"
               />
@@ -88,25 +88,25 @@ const handleFbImgError = (event) => {
                 />
                 <span class="fb-card__domain">facebook.com</span>
               </div>
-              <div class="fb-card__name">AVP Studio | Can Tho</div>
+              <div class="fb-card__name">AVP Studio | Cần Thơ</div>
               <div class="fb-card__desc">
-                AVP Studio, Can Tho. 57 followers · 11 talking about this. Graphic &amp; Fashion Studio. note: Page này chỉ dùng cho mục đích học tập.
+                AVP Studio, Cần Thơ. 57 người theo dõi · Studio Đồ họa &amp; Thời trang. Ghi chú: Page chỉ sử dụng cho mục đích học tập.
               </div>
             </div>
           </a>
         </div>
       </div>
 
-      <!-- Bottom strip -->
+      <!-- Dải chân trang -->
       <div class="footer__bottom">
         <p class="footer__copy">
-          © {{ new Date().getFullYear() }} AVP STUDIO. All rights reserved.
+          © {{ new Date().getFullYear() }} AVP STUDIO. Bảo lưu mọi quyền.
         </p>
-        <a href="#hero" class="footer__back-top" aria-label="Back to top">
+        <a href="#hero" class="footer__back-top" aria-label="Về đầu trang">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M7 11V3M3 7l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
           </svg>
-          <span>Back to top</span>
+          <span>Về đầu trang</span>
         </a>
       </div>
 
@@ -229,7 +229,7 @@ const handleFbImgError = (event) => {
   overflow: hidden;
   border: 1px solid #dedede;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   transition:
     transform var(--duration-fast) var(--ease-out-expo),
     box-shadow var(--duration-fast) var(--ease-out-expo),

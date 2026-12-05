@@ -1,6 +1,5 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-// import { computed, nextTick } from 'vue' // Reserved for slider when more projects are added
 import { products } from '../composables/useProducts.js'
 
 const emit = defineEmits(['open-album'])
@@ -27,10 +26,10 @@ onUnmounted(() => {
   observer?.disconnect()
 })
 
-// Studio Statistics
+// Thống kê Studio
 const stats = [
-  { number: '2+', label: 'Years of practice' },
-  { number: '2', label: 'Industry awards' },
+  { number: '2+', label: 'Năm hoạt động' },
+  { number: '2', label: 'Giải thưởng ngành' },
 ]
 
 function triggerOpenAlbum(product) {
@@ -38,116 +37,48 @@ function triggerOpenAlbum(product) {
 }
 
 const featuredProduct = products[0]
-
-/* ── Infinite 1-Card Slider Logic (Temporarily disabled for single-project showcase) ──
-// 4 slots loop: [P0, P1, P0, P1]
-const carouselProducts = [
-  products[0],
-  products[1],
-  products[0],
-  products[1],
-]
-
-const currentStep = ref(0)
-const isTransitioning = ref(false)
-const activeIdx = computed(() => currentStep.value % 2)
-
-function nextCard() {
-  if (isTransitioning.value) return
-  isTransitioning.value = true
-  currentStep.value++
-}
-
-function prevCard() {
-  if (isTransitioning.value) return
-  if (currentStep.value > 0) {
-    isTransitioning.value = true
-    currentStep.value--
-  } else {
-    // Jump silently to slot 2 then animate back to slot 1
-    isTransitioning.value = false
-    currentStep.value = 2
-    nextTick(() => {
-      requestAnimationFrame(() => {
-        isTransitioning.value = true
-        currentStep.value = 1
-      })
-    })
-  }
-}
-
-function handleTransitionEnd() {
-  isTransitioning.value = false
-  // When reaching slot 2 (Product 0), silently reset to slot 0 (Product 0)
-  if (currentStep.value >= 2) {
-    currentStep.value = currentStep.value % 2
-  }
-}
-
-// Touch swipe support
-let touchStartX = 0
-let touchStartY = 0
-
-function handleTouchStart(e) {
-  if (!e.touches?.[0]) return
-  touchStartX = e.touches[0].clientX
-  touchStartY = e.touches[0].clientY
-}
-
-function handleTouchEnd(e) {
-  if (!e.changedTouches?.[0]) return
-  const deltaX = e.changedTouches[0].clientX - touchStartX
-  const deltaY = e.changedTouches[0].clientY - touchStartY
-  if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-    if (deltaX < 0) {
-      nextCard()
-    } else {
-      prevCard()
-    }
-  }
-}
-*/
 </script>
 
 <template>
   <div ref="sectionRef" class="about" :class="{ 'about--visible': visible }">
-    <!-- ─── Top: Studio Story & Emblem ──────────────────────────────────────── -->
+    <!-- ─── Top: Giới thiệu Studio ──────────────────────────────────────────── -->
     <section id="studio" class="studio-intro" aria-labelledby="about-heading">
       <span id="about" class="about__anchor" aria-hidden="true"></span>
 
-      <!-- Left decorative diagonal background stripe (Mirrors Hero Section) -->
+      <!-- Dải nền đen xéo bên trái -->
       <div class="studio-intro__bg-stripe" aria-hidden="true"></div>
 
       <div class="about__container">
         <div class="about__intro-grid">
-          <!-- Left column: Mascot Art Card -->
+          <!-- Cột trái: Linh vật Studio -->
           <div class="about__left">
             <div class="about__mascot-card">
-              <img src="/images/banners/mascot.jpg" alt="AVP Studio Mascot" class="about__mascot-img" loading="lazy" />
+              <img src="/images/banners/mascot.jpg" alt="Linh vật AVP Studio" class="about__mascot-img" loading="lazy" />
             </div>
           </div>
 
-          <!-- Right column: Narrative & Stats -->
+          <!-- Cột phải: Câu chuyện & Thống kê -->
           <div class="about__right">
             <h2 id="about-heading" class="about__heading">
-              A studio built<br />
-              on <em>conviction</em>
+              Một studio <span class="nowrap">dựng xây</span><br />
+              từ <em>niềm tin</em>
             </h2>
 
             <div class="about__body">
               <p>
-                AVP STUDIO is a creative design practice rooted in the belief that great design
-                doesn't just communicate — it transforms. We work across brand identity, editorial,
-                motion, and digital to build visual systems that last.
+                AVP STUDIO là studio thiết kế sáng tạo được hình thành từ niềm tin rằng thiết kế tốt
+                không chỉ truyền tải thông điệp — mà còn tạo nên sự chuyển hóa. Chúng tôi hoạt động
+                đa lĩnh vực từ nhận diện thương hiệu, biên tập ấn phẩm, chuyển động đến thiết kế số
+                để kiến tạo những giá trị thị giác bền vững.
               </p>
               <p>
-                Founded with an artistic spirit and a sharp editorial eye, our work is playful
-                without being trivial, bold without being loud. Our creative conviction says it all —
-                a little wild, entirely intentional.
+                Ra đời với tinh thần nghệ sĩ và con mắt biên tập sắc bén, các tác phẩm của chúng tôi
+                luôn giàu tính vui tươi nhưng không hời hợt, táo bạo nhưng có chủ đích. Mọi chi tiết
+                đều mang trọn tâm huyết sáng tạo.
               </p>
             </div>
 
-            <!-- Stats strip -->
+            <!-- Số liệu -->
             <dl class="about__stats">
               <div v-for="(stat, i) in stats" :key="stat.label" class="about__stat"
                 :style="{ '--delay': `${i * 80}ms` }">
@@ -160,61 +91,45 @@ function handleTouchEnd(e) {
       </div>
     </section>
 
-    <!-- ─── Bottom: Studio Releases (1 Card Visible at a Time, Rectangular) ──── -->
+    <!-- ─── Bottom: Sản phẩm nổi bật ────────────────────────────────────────── -->
     <section id="products" class="products" aria-labelledby="products-heading">
       <span id="work" class="products__anchor" aria-hidden="true"></span>
       <span id="releases" class="products__anchor" aria-hidden="true"></span>
       <div class="products__container">
-        <!-- Left Column: Title, Description & Controls -->
+        <!-- Cột trái: Tiêu đề & Mô tả -->
         <div class="products__left-col">
           <h2 id="products-heading" class="products__heading">
-            Studio <em class="products__heading-em">Releases</em>
+            Sản phẩm <em class="products__heading-em">Nổi bật</em>
           </h2>
           <p class="products__intro">
-            Limited tactile monographs, collectible design sculptures, and physical artifacts produced in strictly
-            numbered runs with uncompromising craft.
+            Các ấn phẩm minh họa, bộ sưu tập thiết kế và chiến dịch sáng tạo được studio đầu tư chỉn chu
+            từ nội dung đến trải nghiệm thị giác.
           </p>
         </div>
 
-        <!-- Right Column: Single Featured Project (Slider temporarily commented out for future projects) -->
+        <!-- Cột phải: Thẻ sản phẩm duy nhất -->
         <div class="products__right-col">
           <div class="products__stage">
-            <!-- Slider track reserved for future multi-project showcase:
-            <div class="products__track" :style="{
-              transform: `translateX(-${currentStep * 100}%)`,
-              transition: isTransitioning ? 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' : 'none'
-            }" @transitionend="handleTransitionEnd">
-            -->
             <article class="product-card">
-              <!-- Upper: Wide Rectangular Visual (16:9 Landscape) -->
+              <!-- Ảnh bìa sản phẩm -->
               <div class="product-card__visual" role="button" tabindex="0"
-                :aria-label="`Open album for ${featuredProduct.name}`" @click.stop="triggerOpenAlbum(featuredProduct)"
+                :aria-label="`Mở album ${featuredProduct.name}`" @click.stop="triggerOpenAlbum(featuredProduct)"
                 @keydown.enter="triggerOpenAlbum(featuredProduct)"
                 @keydown.space.prevent="triggerOpenAlbum(featuredProduct)">
-                <img :src="featuredProduct.bannerImage || featuredProduct.coverImage"
-                  :alt="`${featuredProduct.name} — Cover Artwork`" class="product-card__img" loading="lazy" />
+                <img :src="featuredProduct.coverImage"
+                  :alt="`${featuredProduct.name} — Ảnh bìa`" class="product-card__img" loading="lazy" />
                 <div class="product-card__overlay" aria-hidden="true">
                   <span class="product-card__hover-cue">
-                    <span>EXPLORE ALBUM</span>
+                    <span>XEM ALBUM</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="2.5">
                       <path d="M7 17L17 7M17 7H7M17 7V17" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                   </span>
                 </div>
-
-                <!-- Next Button (Temporarily commented out for single-project showcase):
-                  <button type="button" class="product-card__arrow-btn" aria-label="Next product"
-                    @click.stop="nextCard">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2.5">
-                      <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </button>
-                  -->
               </div>
 
-              <!-- Lower: Horizontal Card Body (Rectangular Proportion) -->
+              <!-- Nội dung & Nút Xem Album -->
               <div class="product-card__body">
                 <div class="product-card__info">
                   <h3 class="product-card__name">{{ featuredProduct.name }}</h3>
@@ -224,9 +139,9 @@ function handleTouchEnd(e) {
                 </div>
 
                 <div class="product-card__action">
-                  <button type="button" class="product-card__btn" :aria-label="`Show album for ${featuredProduct.name}`"
+                  <button type="button" class="product-card__btn" :aria-label="`Xem album ${featuredProduct.name}`"
                     @click.stop="triggerOpenAlbum(featuredProduct)">
-                    <span>Show Album</span>
+                    <span>Xem Album</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                       stroke-width="2.2">
                       <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
@@ -235,7 +150,6 @@ function handleTouchEnd(e) {
                 </div>
               </div>
             </article>
-            <!-- </div> -->
           </div>
         </div>
       </div>
@@ -358,23 +272,28 @@ function handleTouchEnd(e) {
 
 .about__heading {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.5vw, 4.5rem);
+  font-size: clamp(1.75rem, 2.9vw, 2.75rem);
   font-weight: 900;
-  line-height: 1;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--charcoal);
   margin-bottom: var(--space-8);
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .about__heading em {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 0.88em;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1em;
   color: var(--brand-red);
-  letter-spacing: 0;
-  text-transform: none;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .about__body {
@@ -472,9 +391,9 @@ function handleTouchEnd(e) {
 
 .products__heading {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-size: clamp(1.75rem, 2.6vw, 2.4rem);
   font-weight: 900;
-  line-height: 1;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--charcoal);
@@ -482,13 +401,14 @@ function handleTouchEnd(e) {
 }
 
 .products__heading-em {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 0.92em;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1em;
   color: var(--brand-red);
-  letter-spacing: 0;
-  text-transform: none;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .products__intro {
@@ -499,71 +419,7 @@ function handleTouchEnd(e) {
   max-width: 32ch;
 }
 
-/* Slider Controls */
-.products__controls {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  padding-top: var(--space-2);
-}
-
-.products__btn-group {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.products__nav-btn {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid rgba(23, 23, 23, 0.16);
-  background: var(--white);
-  color: var(--charcoal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition:
-    background var(--duration-fast) var(--ease-out-expo),
-    border-color var(--duration-fast) var(--ease-out-expo),
-    color var(--duration-fast) var(--ease-out-expo),
-    transform var(--duration-fast) var(--ease-out-expo);
-}
-
-.products__nav-btn:hover {
-  background: var(--brand-red);
-  border-color: var(--brand-red);
-  color: var(--white);
-  transform: scale(1.06);
-}
-
-.products__nav-btn:active {
-  transform: scale(0.96);
-}
-
-.products__counter {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-secondary);
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-}
-
-.products__counter strong {
-  font-size: 1.3rem;
-  font-weight: 900;
-  color: var(--brand-red);
-}
-
-.products__counter-sep {
-  opacity: 0.35;
-}
-
-/* Right Column: 1-Card Stage (Rectangular Frame) */
+/* Right Column: Single Product Stage */
 .products__right-col {
   min-width: 0;
   position: relative;
@@ -576,23 +432,25 @@ function handleTouchEnd(e) {
   border-radius: 16px;
 }
 
-.products__track {
-  display: flex;
-  width: 100%;
-  will-change: transform;
-}
-
 /* Product Card: Wide Landscape Rectangle (100% of stage, 1 card shown) */
 .product-card {
   width: 100%;
   flex-shrink: 0;
   background: var(--white);
+  border-radius: 16px;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(23, 23, 23, 0.04);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   transition:
     box-shadow var(--duration-base) var(--ease-out-expo),
     border-color var(--duration-base) var(--ease-out-expo);
+}
+
+.product-card:hover {
+  border-color: rgba(201, 62, 39, 0.35);
+  box-shadow: 0 24px 50px -12px rgba(201, 62, 39, 0.14);
 }
 
 /* Visual: Full uncropped image preserving original aspect ratio */
@@ -614,6 +472,22 @@ function handleTouchEnd(e) {
 
 .product-card:hover .product-card__img {
   transform: scale(1.01);
+}
+
+.product-card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(23, 23, 23, 0.42);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.product-card:hover .product-card__overlay {
+  opacity: 1;
 }
 
 .product-card__hover-cue {
@@ -656,31 +530,12 @@ function handleTouchEnd(e) {
   min-width: 0;
 }
 
-.product-card__edition {
-  color: var(--brand-red);
-  font-weight: 800;
-  letter-spacing: 0.18em;
-}
-
-.product-card__dot {
-  color: var(--charcoal);
-  opacity: 0.45;
-}
-
-.product-card__spec {
-  color: var(--charcoal);
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .product-card__name {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  font-size: clamp(1.3rem, 1.8vw, 1.75rem);
   font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--charcoal);
   margin: 0;
@@ -736,43 +591,6 @@ function handleTouchEnd(e) {
   transform: translateX(3px);
 }
 
-/* Arrow Button: Positioned on the image, middle-right, compact, hover fades */
-.product-card__arrow-btn {
-  position: absolute;
-  top: 50%;
-  right: 14px;
-  transform: translateY(-50%);
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--charcoal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-  z-index: 10;
-  backdrop-filter: blur(6px);
-  transition:
-    opacity var(--duration-fast) var(--ease-out-expo),
-    transform var(--duration-fast) var(--ease-out-expo),
-    box-shadow var(--duration-fast) var(--ease-out-expo);
-}
-
-/* Hover: mờ đi nhẹ, KHÔNG đổi màu đỏ */
-.product-card__arrow-btn:hover {
-  opacity: 0.68;
-  transform: translateY(-50%) scale(1.05);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-}
-
-.product-card__arrow-btn:active {
-  transform: translateY(-50%) scale(0.94);
-  opacity: 0.5;
-}
-
 /* ─── Responsive Breakpoints ─────────────────────────────── */
 @media (max-width: 1024px) {
   .products__container {
@@ -816,7 +634,7 @@ function handleTouchEnd(e) {
   }
 
   .products__heading {
-    font-size: 2.4rem;
+    font-size: 1.9rem;
   }
 
   .product-card__body {
@@ -829,12 +647,6 @@ function handleTouchEnd(e) {
   .product-card__btn {
     width: 100%;
     justify-content: center;
-  }
-
-  .product-card__arrow-btn {
-    width: 34px;
-    height: 34px;
-    right: 10px;
   }
 }
 

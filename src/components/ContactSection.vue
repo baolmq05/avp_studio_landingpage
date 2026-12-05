@@ -31,18 +31,18 @@ onUnmounted(() => observer?.disconnect())
   >
     <div class="contact__container">
 
-      <!-- Editorial Header -->
+      <!-- Tiêu đề liên hệ -->
       <header class="contact__header">
         <h2 id="contact-heading" class="contact__heading">
-          HAVE A PROJECT<br>
-          <em>IN MIND?</em>
+          BẠN ĐANG ẤP Ủ<br>
+          <em>DỰ ÁN MỚI?</em>
         </h2>
         <p class="contact__message">
-          We collaborate with brands, creators, and visionaries ready to explore beyond what you see. Reach out directly through any of our primary channels below:
+          Chúng tôi luôn sẵn sàng đồng hành cùng các thương hiệu, nhà sáng tạo và đối tác mong muốn tạo nên dấu ấn khác biệt. Kết nối trực tiếp với AVP Studio qua các kênh dưới đây:
         </p>
       </header>
 
-      <!-- Three Horizontally Aligned Editorial Rows -->
+      <!-- Danh sách kênh liên hệ -->
       <div class="contact__list" role="list">
 
         <!-- 1. EMAIL -->
@@ -50,7 +50,7 @@ onUnmounted(() => observer?.disconnect())
           href="mailto:avpteamstudio06@gmail.com"
           class="contact-row"
           role="listitem"
-          aria-label="Send email to avpteamstudio06@gmail.com"
+          aria-label="Gửi email tới avpteamstudio06@gmail.com"
         >
           <span class="contact-row__label">EMAIL</span>
           <span class="contact-row__value">avpteamstudio06@gmail.com</span>
@@ -61,14 +61,14 @@ onUnmounted(() => observer?.disconnect())
           </span>
         </a>
 
-        <!-- 2. PHONE -->
+        <!-- 2. ĐIỆN THOẠI -->
         <a
           href="tel:0348197716"
           class="contact-row"
           role="listitem"
-          aria-label="Call phone hotline 0348 197 716"
+          aria-label="Gọi hotline 0348 197 716"
         >
-          <span class="contact-row__label">PHONE</span>
+          <span class="contact-row__label">ĐIỆN THOẠI</span>
           <span class="contact-row__value">0348 197 716</span>
           <span class="contact-row__icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -84,7 +84,7 @@ onUnmounted(() => observer?.disconnect())
           rel="noopener noreferrer"
           class="contact-row"
           role="listitem"
-          aria-label="Visit AVP STUDIO official Facebook Fanpage (opens in new tab)"
+          aria-label="Truy cập Fanpage Facebook chính thức của AVP STUDIO (mở tab mới)"
         >
           <span class="contact-row__label">FACEBOOK</span>
           <span class="contact-row__value">AVP STUDIO</span>
@@ -97,14 +97,14 @@ onUnmounted(() => observer?.disconnect())
 
       </div>
 
-      <!-- Studio Availability Meta Strip -->
+      <!-- Thông tin hoạt động -->
       <footer class="contact__meta">
         <div class="contact__meta-item">
           <span class="contact__meta-bullet" aria-hidden="true">●</span>
-          <span>Open for commissions &amp; creative collaborations</span>
+          <span>Sẵn sàng nhận dự án &amp; hợp tác sáng tạo</span>
         </div>
         <div class="contact__meta-item">
-          <span>Based in Can Tho &amp; Ho Chi Minh City, Vietnam</span>
+          <span>Hoạt động tại Cần Thơ &amp; TP. Hồ Chí Minh, Việt Nam</span>
         </div>
       </footer>
 
@@ -152,9 +152,9 @@ onUnmounted(() => observer?.disconnect())
 
 .contact__heading {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-size: clamp(1.75rem, 3.3vw, 2.9rem);
   font-weight: 900;
-  line-height: 1.0;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--white);
@@ -162,13 +162,14 @@ onUnmounted(() => observer?.disconnect())
 }
 
 .contact__heading em {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 0.95em;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 900;
+  font-size: 1em;
   color: var(--brand-red-light);
-  letter-spacing: 0;
-  text-transform: none;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .contact__message {
