@@ -527,10 +527,10 @@ onUnmounted(() => {
 
 .album-hero__description {
   font-family: var(--font-body);
-  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
-  line-height: 1.7;
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.72;
   color: var(--charcoal);
-  font-weight: 500;
+  font-weight: 400;
   text-align: center;
   max-width: 78ch;
   width: 100%;

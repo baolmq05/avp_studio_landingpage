@@ -542,10 +542,11 @@ const featuredProduct = products[0]
 }
 
 .product-card__desc {
-  font-size: 0.95rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
   line-height: 1.6;
   color: var(--charcoal);
-  font-weight: 450;
+  font-weight: 400;
   margin: 0;
   max-width: 54ch;
 }

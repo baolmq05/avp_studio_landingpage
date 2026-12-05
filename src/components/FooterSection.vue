@@ -17,11 +17,7 @@ const handleFbImgError = (event) => {
         <div class="footer__left">
           <div class="footer__brand">
             <a href="#hero" class="footer__logo-link" aria-label="AVP STUDIO — về đầu trang">
-              <img
-                src="../assets/logo_header.png"
-                alt="Logo AVP STUDIO"
-                class="footer__logo-img"
-              />
+              <img src="../assets/logo_header.png" alt="Logo AVP STUDIO" class="footer__logo-img" />
             </a>
           </div>
 
@@ -35,27 +31,17 @@ const handleFbImgError = (event) => {
             </ul>
             <ul class="footer__nav-list" role="list">
               <li>
-                <a
-                  href="https://www.facebook.com/p/AVP-Studio-61595595074121/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="footer__nav-link"
-                  aria-label="Truy cập AVP STUDIO trên Facebook"
-                >Fanpage Facebook</a>
+                <a href="https://www.facebook.com/p/AVP-Studio-61595595074121/" target="_blank"
+                  rel="noopener noreferrer" class="footer__nav-link"
+                  aria-label="Truy cập AVP STUDIO trên Facebook">Fanpage Facebook</a>
               </li>
               <li>
-                <a
-                  href="mailto:avpteamstudio06@gmail.com"
-                  class="footer__nav-link"
-                  aria-label="Gửi email tới AVP STUDIO"
-                >avpteamstudio06@gmail.com</a>
+                <a href="mailto:avpteamstudio06@gmail.com" class="footer__nav-link"
+                  aria-label="Gửi email tới AVP STUDIO">avpteamstudio06@gmail.com</a>
               </li>
               <li>
-                <a
-                  href="tel:0348197716"
-                  class="footer__nav-link"
-                  aria-label="Gọi hotline AVP STUDIO"
-                >Hotline: 0348 197 716</a>
+                <a href="tel:0348197716" class="footer__nav-link" aria-label="Gọi hotline AVP STUDIO">Hotline: 0348 197
+                  716</a>
               </li>
             </ul>
           </nav>
@@ -64,33 +50,23 @@ const handleFbImgError = (event) => {
         <!-- Phải: Thẻ Fanpage Facebook chính thức -->
         <div class="footer__right">
           <span class="footer__widget-title">Trang chính thức</span>
-          <a
-            href="https://www.facebook.com/p/AVP-Studio-61595595074121/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="footer__fb-card"
-            aria-label="AVP Studio trên Facebook"
-          >
+          <a href="https://www.facebook.com/p/AVP-Studio-61595595074121/" target="_blank" rel="noopener noreferrer"
+            class="footer__fb-card" aria-label="AVP Studio trên Facebook">
             <div class="fb-card__thumb">
               <img
                 src="https://scontent.xx.fbcdn.net/v/t39.30808-1/864787852_122102432037519835_5885476418636587545_n.jpg?stp=cp0_dst-jpg_e15_fr_q65_tt6&cstp=mx1200x1207&ctp=s720x720&_nc_cat=109&ccb=1-7&_nc_sid=3ab345&_nc_ohc=fuLQ8YJxhr0Q7kNvwEaFXKm&_nc_oc=Adoh66KTUgjaBCsqoFdFsyb0AWoI4QL08oaX6qleux3sIa9LwsJf-rDcqC-Pdabt0eY&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_rml=0&_nc_ht=scontent.xx&_nc_gid=2qG_-tFZi1gg7jSxQaBJhQ&_nc_ss=7b289&oh=00_AQT7RYW7tL8hr67FZAzPRtn6UNst6RogWjoF-5TDhAFr9g&oe=6AF9EFC7"
-                alt="Ảnh đại diện AVP Studio"
-                class="fb-card__img"
-                @error="handleFbImgError"
-              />
+                alt="Ảnh đại diện AVP Studio" class="fb-card__img" @error="handleFbImgError" />
             </div>
             <div class="fb-card__info">
               <div class="fb-card__meta">
-                <img
-                  src="https://z-m-static.xx.fbcdn.net/rsrc.php/y4/r/M6oWJ5INQpg.webp"
-                  alt="Facebook"
-                  class="fb-card__favicon"
-                />
+                <img src="https://z-m-static.xx.fbcdn.net/rsrc.php/y4/r/M6oWJ5INQpg.webp" alt="Facebook"
+                  class="fb-card__favicon" />
                 <span class="fb-card__domain">facebook.com</span>
               </div>
               <div class="fb-card__name">AVP Studio | Cần Thơ</div>
               <div class="fb-card__desc">
-                AVP Studio, Cần Thơ. 57 người theo dõi · Studio Đồ họa &amp; Thời trang. Ghi chú: Page chỉ sử dụng cho mục đích học tập.
+                AVP Studio, Cần Thơ. 57 người theo dõi · Studio Đồ họa &amp; Thời trang. Ghi chú: Page chỉ sử dụng cho
+                mục đích học tập.
               </div>
             </div>
           </a>
@@ -100,11 +76,13 @@ const handleFbImgError = (event) => {
       <!-- Dải chân trang -->
       <div class="footer__bottom">
         <p class="footer__copy">
-          © {{ new Date().getFullYear() }} AVP STUDIO. Bảo lưu mọi quyền.
+          © {{ new Date().getFullYear() }} Website phát triển bởi
+          <a href="https://quocbaole-portfolio.vercel.app" target="_blank" rel="noopener noreferrer"
+            class="footer__copy-link">Lê Minh Quốc Bảo</a>
         </p>
         <a href="#hero" class="footer__back-top" aria-label="Về đầu trang">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M7 11V3M3 7l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            <path d="M7 11V3M3 7l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
           </svg>
           <span>Về đầu trang</span>
         </a>
@@ -325,6 +303,15 @@ const handleFbImgError = (event) => {
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.35);
   font-family: var(--font-body);
+}
+
+.footer__copy-link {
+  color: rgba(255, 255, 255, 0.55);
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.footer__copy-link:hover {
+  color: var(--brand-red-light);
 }
 
 .footer__back-top {
