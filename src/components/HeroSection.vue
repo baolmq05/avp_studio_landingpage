@@ -99,7 +99,7 @@ onUnmounted(() => {
           <!-- LAYER 1: Back Editorial Poster (angled left) -->
           <div class="collage__float collage__float--back">
             <article class="collage__card collage__card--back">
-              <img src="/images/banners/banner_02.png" alt="Banner sáng tạo AVP STUDIO" class="collage__card-img"
+              <img src="https://res.cloudinary.com/dztcimwoe/image/upload/v1796554368/banner_02_xy9imi.png" alt="Banner sáng tạo AVP STUDIO" class="collage__card-img"
                 loading="lazy" draggable="false" />
             </article>
           </div>

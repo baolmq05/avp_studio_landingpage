@@ -53,7 +53,7 @@ const featuredProduct = products[0]
           <!-- Cột trái: Linh vật Studio -->
           <div class="about__left">
             <div class="about__mascot-card">
-              <img src="/images/banners/mascot.jpg" alt="Linh vật AVP Studio" class="about__mascot-img" loading="lazy" />
+              <img src="https://res.cloudinary.com/dztcimwoe/image/upload/v1796554368/mascot_bsuprb.png" alt="Linh vật AVP Studio" class="about__mascot-img" loading="lazy" />
             </div>
           </div>
 
