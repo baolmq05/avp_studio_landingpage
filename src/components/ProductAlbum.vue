@@ -5,9 +5,11 @@
  * - Header tối giản với nút quay lại trang chủ
  * - Giới thiệu sản phẩm: Logo tiêu đề + 3 đoạn mô tả căn giữa
  * - Chuỗi từng phần trình diễn (Concept, Nhân vật, Truyện, Bộ thẻ thông điệp, Poster, Ấn phẩm tặng quà, Ấn phẩm sự kiện)
- * - Lightbox phóng to toàn màn hình & Modal Thông tin chi tiết
+ * - Lightbox phóng to toàn màn hình & Album ảnh riêng cho từng section (Truyện, Bộ thẻ thông điệp)
  */
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import SectionAlbumModal from './SectionAlbumModal.vue'
+import { useImageZoom } from '../composables/useImageZoom.js'
 
 const props = defineProps({
   product: {
@@ -56,23 +58,38 @@ const allImages = computed(() => {
   return list
 })
 
-// ── Modal Thông tin chi tiết (cho phần Truyện & Bộ thẻ thông điệp) ───────────
-const activeDetailSection = ref(null)
+// ── Album ảnh riêng của từng section (Truyện & Bộ thẻ thông điệp) ───────────
+const activeSectionAlbum = ref(null)
 
-function openDetailModal(section) {
-  if (!section?.details) return
-  activeDetailSection.value = section
-  document.body.style.overflow = 'hidden'
+function openSectionAlbum(section) {
+  if (!section?.detailAlbum?.images?.length) return
+  activeSectionAlbum.value = section.detailAlbum
 }
 
-function closeDetailModal() {
-  activeDetailSection.value = null
-  document.body.style.overflow = ''
+function closeSectionAlbum() {
+  activeSectionAlbum.value = null
 }
 
 // ── Lightbox toàn màn hình ───────────────────────────────────────────────────
 const lightboxOpen = ref(false)
 const lightboxIndex = ref(0)
+
+const {
+  scale: lbScale,
+  isZoomed: lbIsZoomed,
+  zoomPercent: lbZoomPercent,
+  didDrag: lbDidDrag,
+  imageStyle: lbImageStyle,
+  zoomIn: lbZoomIn,
+  zoomOut: lbZoomOut,
+  resetZoom: lbResetZoom,
+  toggleZoom: lbToggleZoom,
+  handleWheel: lbHandleWheel,
+  handlePointerDown: lbHandlePointerDown,
+  handleTouchStartPinch: lbHandleTouchStartPinch,
+  handleTouchMovePinch: lbHandleTouchMovePinch,
+  handleTouchEndPinch: lbHandleTouchEndPinch,
+} = useImageZoom()
 
 const activeLightboxImage = computed(() => {
   return allImages.value[lightboxIndex.value] || null
@@ -86,36 +103,54 @@ function openLightboxBySrc(src) {
 
 function openLightboxAt(idx) {
   if (!allImages.value.length || idx < 0 || idx >= allImages.value.length) return
+  lbResetZoom()
   lightboxIndex.value = idx
   lightboxOpen.value = true
   document.body.style.overflow = 'hidden'
 }
 
 function closeLightbox() {
+  lbResetZoom()
   lightboxOpen.value = false
-  if (!activeDetailSection.value) {
-    document.body.style.overflow = ''
-  }
+  document.body.style.overflow = ''
+}
+
+function handleLightboxStageClick() {
+  if (lbDidDrag.value) return
+  closeLightbox()
 }
 
 function nextLightbox() {
   if (!allImages.value.length) return
+  lbResetZoom()
   lightboxIndex.value = (lightboxIndex.value + 1) % allImages.value.length
 }
 
 function prevLightbox() {
   if (!allImages.value.length) return
+  lbResetZoom()
   lightboxIndex.value = (lightboxIndex.value - 1 + allImages.value.length) % allImages.value.length
 }
 
 // ── Điều khiển bàn phím ──────────────────────────────────────────────────────
 function handleKeyDown(e) {
+  if (activeSectionAlbum.value) return
   if (lightboxOpen.value) {
     if (e.key === 'ArrowRight') nextLightbox()
     if (e.key === 'ArrowLeft') prevLightbox()
     if (e.key === 'Escape') closeLightbox()
-  } else if (activeDetailSection.value) {
-    if (e.key === 'Escape') closeDetailModal()
+    if (e.key === '+' || e.key === '=') {
+      e.preventDefault()
+      lbZoomIn()
+    }
+    if (e.key === '-') {
+      e.preventDefault()
+      lbZoomOut()
+    }
+    if (e.key === '0') {
+      e.preventDefault()
+      lbResetZoom()
+    }
   } else {
     if (e.key === 'Escape') handleClose()
   }
@@ -124,15 +159,29 @@ function handleKeyDown(e) {
 // ── Vuốt chạm trên Lightbox ──────────────────────────────────────────────────
 let lbTouchStartX = 0
 let lbTouchStartY = 0
+let lbTouchWasMulti = false
 
 function handleLbTouchStart(e) {
-  if (!e.touches?.[0]) return
+  if (e.touches?.length >= 2) {
+    lbTouchWasMulti = true
+    lbHandleTouchStartPinch(e)
+    return
+  }
+  lbTouchWasMulti = false
+  if (!e.touches?.[0] || lbIsZoomed.value) return
   lbTouchStartX = e.touches[0].clientX
   lbTouchStartY = e.touches[0].clientY
 }
 
+function handleLbTouchMove(e) {
+  if (e.touches?.length === 2) {
+    lbHandleTouchMovePinch(e)
+  }
+}
+
 function handleLbTouchEnd(e) {
-  if (!e.changedTouches?.[0]) return
+  lbHandleTouchEndPinch(e)
+  if (lbTouchWasMulti || lbIsZoomed.value || !e.changedTouches?.[0]) return
   const deltaX = e.changedTouches[0].clientX - lbTouchStartX
   const deltaY = e.changedTouches[0].clientY - lbTouchStartY
   if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
@@ -276,9 +325,9 @@ onUnmounted(() => {
                 <button
                   type="button"
                   class="album-step__detail-btn"
-                  @click="openDetailModal(sec)"
+                  @click="openSectionAlbum(sec)"
                 >
-                  <span>Thông tin chi tiết</span>
+                  <span>Xem chi tiết</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
                   </svg>
@@ -307,44 +356,13 @@ onUnmounted(() => {
       </div>
     </main>
 
-    <!-- ── Modal Thông tin chi tiết ───────────────────────────────────────── -->
-    <Teleport to="body">
-      <div
-        v-if="activeDetailSection"
-        class="detail-modal"
-        role="dialog"
-        aria-modal="true"
-        :aria-label="activeDetailSection.details.title"
-        @click.self="closeDetailModal"
-      >
-        <div class="detail-modal__card">
-          <button
-            type="button"
-            class="detail-modal__close"
-            aria-label="Đóng thông tin chi tiết"
-            @click="closeDetailModal"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-
-          <h3 class="detail-modal__title">{{ activeDetailSection.details.title }}</h3>
-          <p class="detail-modal__desc">{{ activeDetailSection.details.description }}</p>
-
-          <dl class="detail-modal__specs">
-            <div
-              v-for="spec in activeDetailSection.details.specs"
-              :key="spec.label"
-              class="detail-modal__spec-row"
-            >
-              <dt class="detail-modal__dt">{{ spec.label }}</dt>
-              <dd class="detail-modal__dd">{{ spec.value }}</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </Teleport>
+    <!-- ── Album riêng cho từng section (Truyện & Bộ thẻ thông điệp) ──────── -->
+    <SectionAlbumModal
+      :open="Boolean(activeSectionAlbum)"
+      :title="activeSectionAlbum?.title || ''"
+      :images="activeSectionAlbum?.images || []"
+      @close="closeSectionAlbum"
+    />
 
     <!-- ── Lightbox toàn màn hình ─────────────────────────────────────────── -->
     <Teleport to="body">
@@ -354,20 +372,59 @@ onUnmounted(() => {
         role="dialog"
         aria-modal="true"
         aria-label="Xem ảnh phóng to"
-        @click.self="closeLightbox"
+        @click.self="handleLightboxStageClick"
         @touchstart="handleLbTouchStart"
+        @touchmove="handleLbTouchMove"
         @touchend="handleLbTouchEnd"
       >
-        <button
-          type="button"
-          class="lightbox__close-btn"
-          aria-label="Đóng ảnh (Escape)"
-          @click="closeLightbox"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
+        <div class="lightbox__top-controls">
+          <div class="lightbox__zoom-group" role="group" aria-label="Phóng to thu nhỏ ảnh">
+            <button
+              type="button"
+              class="lightbox__zoom-btn"
+              aria-label="Thu nhỏ"
+              :disabled="lbScale <= 1"
+              @click="lbZoomOut"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="lightbox__zoom-reset"
+              aria-label="Đặt lại kích thước mặc định 100%"
+              title="Đặt lại 100%"
+              @click="lbResetZoom"
+            >
+              {{ lbZoomPercent }}%
+            </button>
+
+            <button
+              type="button"
+              class="lightbox__zoom-btn"
+              aria-label="Phóng to"
+              :disabled="lbScale >= 4"
+              @click="lbZoomIn"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="lightbox__close-btn"
+            aria-label="Đóng ảnh (Escape)"
+            @click="closeLightbox"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
 
         <button
           v-if="allImages.length > 1"
@@ -393,13 +450,17 @@ onUnmounted(() => {
           </svg>
         </button>
 
-        <div class="lightbox__stage" @click.self="closeLightbox">
+        <div class="lightbox__stage" @click.self="handleLightboxStageClick" @wheel.prevent="lbHandleWheel">
           <transition name="lb-fade" mode="out-in">
-            <div :key="lightboxIndex" class="lightbox__figure">
+            <div :key="lightboxIndex" class="lightbox__figure" @click.self="handleLightboxStageClick">
               <img
                 :src="activeLightboxImage?.src"
                 :alt="activeLightboxImage?.alt || 'Chi tiết tác phẩm'"
                 class="lightbox__img"
+                :style="lbImageStyle"
+                draggable="false"
+                @dblclick="lbToggleZoom"
+                @pointerdown="lbHandlePointerDown"
               />
             </div>
           </transition>
@@ -714,101 +775,6 @@ onUnmounted(() => {
   gap: var(--space-8);
 }
 
-/* ─── Modal Thông tin chi tiết ─────────────────────────────── */
-.detail-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  background: rgba(15, 15, 15, 0.72);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-4);
-}
-
-.detail-modal__card {
-  position: relative;
-  width: 100%;
-  max-width: 580px;
-  background: var(--white);
-  color: var(--charcoal);
-  border-radius: 12px;
-  padding: var(--space-8);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
-}
-
-.detail-modal__close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-  border: 1px solid rgba(23, 23, 23, 0.14);
-  background: transparent;
-  color: var(--charcoal);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition:
-    background var(--duration-fast) ease,
-    color var(--duration-fast) ease;
-}
-
-.detail-modal__close:hover {
-  background: var(--charcoal);
-  border-color: var(--charcoal);
-  color: var(--white);
-}
-
-.detail-modal__title {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 900;
-  line-height: 1.3;
-  color: var(--charcoal);
-  margin: 0 var(--space-8) var(--space-3) 0;
-}
-
-.detail-modal__desc {
-  font-family: var(--font-body);
-  font-size: 0.96rem;
-  line-height: 1.68;
-  color: var(--ink-secondary);
-  margin: 0 0 var(--space-6);
-}
-
-.detail-modal__specs {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid rgba(23, 23, 23, 0.1);
-  margin: 0;
-}
-
-.detail-modal__spec-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-4);
-  padding: var(--space-3) 0;
-  border-bottom: 1px solid rgba(23, 23, 23, 0.08);
-  font-size: 0.92rem;
-}
-
-.detail-modal__dt {
-  font-weight: 700;
-  color: var(--charcoal);
-  flex-shrink: 0;
-}
-
-.detail-modal__dd {
-  margin: 0;
-  text-align: right;
-  color: var(--ink-secondary);
-}
-
 /* ─── Lightbox Overlay ─────────────────────────────────────── */
 .lightbox {
   position: fixed;
@@ -822,10 +788,66 @@ onUnmounted(() => {
   justify-content: center;
 }
 
-.lightbox__close-btn {
+.lightbox__top-controls {
   position: absolute;
   top: 24px;
   right: 24px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  z-index: 10;
+}
+
+.lightbox__zoom-group {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.lightbox__zoom-btn,
+.lightbox__zoom-reset {
+  height: 44px;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) ease,
+    opacity var(--duration-fast) ease;
+}
+
+.lightbox__zoom-btn {
+  width: 38px;
+}
+
+.lightbox__zoom-reset {
+  min-width: 56px;
+  padding: 0 10px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lightbox__zoom-btn:hover:not(:disabled),
+.lightbox__zoom-reset:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.lightbox__zoom-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lightbox__close-btn {
   width: 44px;
   height: 44px;
   border-radius: 4px;
@@ -836,7 +858,6 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 10;
   transition:
     background var(--duration-fast) ease,
     border-color var(--duration-fast) ease;
@@ -881,14 +902,17 @@ onUnmounted(() => {
 }
 
 .lightbox__stage {
-  max-width: 90vw;
-  max-height: 80vh;
+  width: 90vw;
+  height: 80vh;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .lightbox__figure {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -900,6 +924,7 @@ onUnmounted(() => {
   object-fit: contain;
   display: block;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  user-select: none;
 }
 
 .lightbox__caption-bar {
@@ -964,17 +989,25 @@ onUnmounted(() => {
     margin-bottom: var(--space-6);
   }
 
-  .detail-modal__card {
-    padding: var(--space-6);
+  .lightbox__top-controls {
+    top: 14px;
+    right: 14px;
   }
 
-  .detail-modal__spec-row {
-    flex-direction: column;
-    gap: 2px;
+  .lightbox__zoom-btn,
+  .lightbox__zoom-reset,
+  .lightbox__close-btn {
+    height: 36px;
   }
 
-  .detail-modal__dd {
-    text-align: left;
+  .lightbox__zoom-btn,
+  .lightbox__close-btn {
+    width: 36px;
+  }
+
+  .lightbox__zoom-reset {
+    min-width: 48px;
+    font-size: 0.75rem;
   }
 
   .lightbox__nav-btn--prev {

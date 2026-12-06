@@ -99,16 +99,16 @@ onUnmounted(() => {
           <!-- LAYER 1: Back Editorial Poster (angled left) -->
           <div class="collage__float collage__float--back">
             <article class="collage__card collage__card--back">
-              <img src="https://res.cloudinary.com/dztcimwoe/image/upload/v1796554368/banner_02_xy9imi.png" alt="Banner sáng tạo AVP STUDIO" class="collage__card-img"
-                loading="lazy" draggable="false" />
+              <img src="https://res.cloudinary.com/dztcimwoe/image/upload/f_auto,q_auto,w_1200,c_limit/v1796554368/banner_02_xy9imi.png" alt="Banner sáng tạo AVP STUDIO" class="collage__card-img"
+                loading="eager" decoding="async" draggable="false" />
             </article>
           </div>
 
           <!-- LAYER 2: Dominant Central Artwork Poster (angled right) -->
           <div class="collage__float collage__float--main">
             <article class="collage__card collage__card--main">
-              <img src="/images/banners/banner_01.png" alt="Banner sáng tạo AVP STUDIO" class="collage__card-img"
-                loading="lazy" draggable="false" />
+              <img src="https://res.cloudinary.com/dztcimwoe/image/upload/f_auto,q_auto,w_1200,c_limit/v1796561026/banner_01_vhhfjh.webp" alt="Banner sáng tạo AVP STUDIO" class="collage__card-img"
+                loading="eager" fetchpriority="high" decoding="async" draggable="false" />
             </article>
           </div>
 
